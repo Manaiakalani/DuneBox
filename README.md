@@ -137,12 +137,12 @@ OpenFrameworks' projectGenerator.
 ```powershell
 # 1. Install OpenFrameworks 0.12.0 from openframeworks.cc (VS release)
 # 2. Clone this repo into  openFrameworks/apps/myApps/Magic-Sand
-# (keep the folder name "Magic-Sand" so the binary is Magic-Sand.exe)
+#    (keep the folder name "Magic-Sand" so the binary is Magic-Sand.exe)
 # 3. Install community addons into openFrameworks/addons/:
-# ofxCv, ofxParagraph, ofxModal, and the thomwolf fork of ofxDatGui
-# (ofxKinect, ofxOpenCv, ofxXmlSettings ship with OpenFrameworks)
+#      ofxCv, ofxParagraph, ofxModal, and the thomwolf fork of ofxDatGui
+#      (ofxKinect, ofxOpenCv, ofxXmlSettings ship with OpenFrameworks)
 # 4. Run projectGenerator (import the folder) -> open the generated
-# Magic-Sand.sln -> x64 Release -> Build
+#    Magic-Sand.sln -> x64 Release -> Build
 ```
 > The CI workflow (`.github/workflows/build.yml`) is the reference for the exact
 > addon pins and build flags. It builds and releases on **Windows** (MSVC, via
