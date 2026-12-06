@@ -221,7 +221,7 @@ DuneBox is maintained by **Max** ([Manaiakalani](https://github.com/Manaiakalani
 
 - **[Magic-Sand](https://github.com/thomwolf/Magic-Sand)** by Thomas Wolf & Rasmus R. Paulsen (DTU Copenhagen): the cross-platform OpenFrameworks AR sandbox this project is derived from. Licensed under GPL-2.0.
 
-- **[SARndbox](https://github.com/KeckCAVES/SARndbox)** by Oliver Kreylos (UC Davis / KeckCAVES): the original AR sandbox. The water simulation GLSL shaders in `bin/data/shaders/water/` are extracted and adapted from this project. Licensed under GPL-2.0. [Official site](https://arsandbox.ucdavis.edu/)
+- **[SARndbox](https://github.com/KeckCAVES/SARndbox)** by Oliver Kreylos (UC Davis / KeckCAVES): the original AR sandbox. The water simulation GLSL shaders in `bin/data/shaders/water/` are extracted and adapted from this project. Licensed under GPL-2.0. [Official site](https://web.cs.ucdavis.edu/~okreylos/ResDev/SARndbox/MainPage.html)
 
 - **[sARndbox erosion mod](https://github.com/danigeos/sARndbox)** by danigeos: erosion and sedimentation simulation
 - **[ARSandbox-Adds](https://github.com/RiverWeyTrust/ARSandbox-Adds)** by River Wey Trust: weather effects (lava, snow)
