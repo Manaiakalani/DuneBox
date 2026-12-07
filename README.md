@@ -1,19 +1,28 @@
-# DuneBox
-
-<a href="./art/animated-box.mp4">
-  <img src="./art/animated-box.webp" alt="Live topographic projection with a fish swimming on the sand" />
-</a>
-
-> *Like a sandbox, but epic.*
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg" />
+    <img src="docs/assets/logo.svg" alt="DuneBox logo" width="72" />
+  </picture>
+  <h1>DuneBox</h1>
+  <p><strong><em>Like a sandbox, but epic.</em></strong></p>
+  <p>
+    <a href="https://github.com/Manaiakalani/DuneBox/blob/main/COPYING"><img src="https://img.shields.io/github/license/Manaiakalani/DuneBox" alt="License: GPL-2.0" /></a>
+    <a href="https://github.com/Manaiakalani/DuneBox/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/DuneBox" alt="Latest release" /></a>
+  </p>
+  <p>
+    <a href="https://manaiakalani.github.io/DuneBox-docs/">Live docs</a> &middot;
+    <a href="#quick-start">Quick start</a> &middot;
+    <a href="https://github.com/Manaiakalani/DuneBox/releases/latest">Latest release</a> &middot;
+    <a href="#features">Features</a> &middot;
+    <a href="#keyboard-controls">Keyboard controls</a> &middot;
+    <a href="#documentation">Documentation</a>
+  </p>
+  <a href="./art/animated-box.mp4">
+    <img src="./art/animated-box.webp" alt="Live topographic projection with a fish swimming on the sand" width="800" />
+  </a>
+</div>
 
 DuneBox is a Windows C++ / OpenFrameworks app that turns a box of sand, a Kinect, and a projector into a live topographic map. Elevation colors and contour lines track the sand at 60 FPS; a GPU shallow-water solver lets rain and lava flow downhill. Shape the land with your hands: the box answers.
-
-<p>
-  <a href="https://github.com/Manaiakalani/DuneBox/blob/main/COPYING"><img src="https://img.shields.io/github/license/Manaiakalani/DuneBox" alt="License: GPL-2.0" /></a>
-  <a href="https://github.com/Manaiakalani/DuneBox/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/DuneBox" alt="Latest release" /></a>
-</p>
-
-[Live docs](https://manaiakalani.github.io/DuneBox-docs/) · [Latest release](https://github.com/Manaiakalani/DuneBox/releases/latest)
 
 By [Max](https://github.com/Manaiakalani) (Manaiakalani).
 
@@ -31,6 +40,54 @@ By [Max](https://github.com/Manaiakalani) (Manaiakalani).
 - **[DuneBox-docs](https://github.com/Manaiakalani/DuneBox-docs)**: the same guide as a repo, plus `setup-windows.ps1`
 - **[Latest release](https://github.com/Manaiakalani/DuneBox/releases/latest)**: pre-built Windows app (`Magic-Sand.exe`)
 - Or double-click **`run.bat`** in this repo (see [Quick Start](#quick-start))
+
+## Quick Start
+
+### Windows (easiest: no build tools needed)
+```powershell
+# One-line setup (run as admin):
+Set-ExecutionPolicy Bypass -Scope Process -Force
+git clone https://github.com/Manaiakalani/DuneBox-docs.git
+cd DuneBox-docs\scripts; .\setup-windows.ps1
+```
+This downloads the pre-built app, creates desktop shortcuts, and you're done.
+
+Or manually: clone this repo and double-click **`run.bat`**. It fast-forwards this checkout, then downloads the latest release. A failed update still starts the copy already on disk. After a successful check, the shortcut skips the network for 6 hours.
+
+> **Prerequisite:** the pre-built app needs the [Microsoft Visual C++
+> Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe). If it's
+> missing, `Magic-Sand.exe` exits immediately with `0xC0000135`
+> (`STATUS_DLL_NOT_FOUND`). Install it with `winget install Microsoft.VCRedist.2015+.x64`
+> (the `setup-windows.ps1` script handles this for you).
+
+### Put it on your desktop
+Double-click **`Install Desktop Shortcut.cmd`** once to add a **DuneBox
+(C++)** icon to your desktop, then launch it with a double-click.
+The installer is safe to re-run. (If you also have the `DuneBox-sandcam` repo
+checked out, its `Install Desktop Shortcuts.cmd` sets up both apps at once.)
+
+### Build from source (if you want to modify the code)
+This repo ships **no IDE project files**: generate them with
+OpenFrameworks' projectGenerator.
+
+> **Git LFS:** the reference map imagery under `bin/data/` is stored with
+> [Git LFS](https://git-lfs.com). Install it (`git lfs install`) before cloning
+> so those assets download as real files rather than pointer stubs.
+```powershell
+# 1. Install OpenFrameworks 0.12.0 from openframeworks.cc (VS release)
+# 2. Clone this repo into  openFrameworks/apps/myApps/Magic-Sand
+#    (keep the folder name "Magic-Sand" so the binary is Magic-Sand.exe)
+# 3. Install community addons into openFrameworks/addons/:
+#      ofxCv, ofxParagraph, ofxModal, and the thomwolf fork of ofxDatGui
+#      (ofxKinect, ofxOpenCv, ofxXmlSettings ship with OpenFrameworks)
+# 4. Run projectGenerator (import the folder) -> open the generated
+#    Magic-Sand.sln -> x64 Release -> Build
+```
+> The CI workflow (`.github/workflows/build.yml`) is the reference for the exact
+> addon pins and build flags. It builds and releases on **Windows** (MSVC, via
+> projectGenerator). Windows is the only supported platform.
+
+Press **`w`** to toggle water simulation. Works without a Kinect (test terrain fallback).
 
 ## Demo
 
@@ -91,6 +148,10 @@ Values: `1` = Kinect V1, `2` = Kinect V2. `3` (Azure / Femto) is refused at star
 > `bin/data/settings/kinectProjectorSettings.xml`, and launch. No rebuild needed.
 
 ### Building with Kinect V2 support (Windows)
+
+<details>
+<summary><strong>Show the build steps</strong></summary>
+
 The Windows CI build links Kinect v2 automatically. To reproduce locally:
 1. Install the [Kinect for Windows SDK 2.0](https://www.microsoft.com/download/details.aspx?id=44561)
    (sets the `KINECTSDK20_DIR` environment variable).
@@ -102,55 +163,12 @@ The Windows CI build links Kinect v2 automatically. To reproduce locally:
 
 Azure Kinect / Orbbec Femto Bolt (`kinectVersion=3`) is **not supported** in the current Windows binary. Use sandcam for those sensors.
 
-## Quick Start
-
-### Windows (easiest: no build tools needed)
-```powershell
-# One-line setup (run as admin):
-Set-ExecutionPolicy Bypass -Scope Process -Force
-git clone https://github.com/Manaiakalani/DuneBox-docs.git
-cd DuneBox-docs\scripts; .\setup-windows.ps1
-```
-This downloads the pre-built app, creates desktop shortcuts, and you're done.
-
-Or manually: clone this repo and double-click **`run.bat`**. It fast-forwards this checkout, then downloads the latest release. A failed update still starts the copy already on disk. After a successful check, the shortcut skips the network for 6 hours.
-
-> **Prerequisite:** the pre-built app needs the [Microsoft Visual C++
-> Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe). If it's
-> missing, `Magic-Sand.exe` exits immediately with `0xC0000135`
-> (`STATUS_DLL_NOT_FOUND`). Install it with `winget install Microsoft.VCRedist.2015+.x64`
-> (the `setup-windows.ps1` script handles this for you).
-
-### Put it on your desktop
-Double-click **`Install Desktop Shortcut.cmd`** once to add a **DuneBox
-(C++)** icon to your desktop, then launch it with a double-click.
-The installer is safe to re-run. (If you also have the `DuneBox-sandcam` repo
-checked out, its `Install Desktop Shortcuts.cmd` sets up both apps at once.)
-
-### Build from source (if you want to modify the code)
-This repo ships **no IDE project files**: generate them with
-OpenFrameworks' projectGenerator.
-
-> **Git LFS:** the reference map imagery under `bin/data/` is stored with
-> [Git LFS](https://git-lfs.com). Install it (`git lfs install`) before cloning
-> so those assets download as real files rather than pointer stubs.
-```powershell
-# 1. Install OpenFrameworks 0.12.0 from openframeworks.cc (VS release)
-# 2. Clone this repo into  openFrameworks/apps/myApps/Magic-Sand
-#    (keep the folder name "Magic-Sand" so the binary is Magic-Sand.exe)
-# 3. Install community addons into openFrameworks/addons/:
-#      ofxCv, ofxParagraph, ofxModal, and the thomwolf fork of ofxDatGui
-#      (ofxKinect, ofxOpenCv, ofxXmlSettings ship with OpenFrameworks)
-# 4. Run projectGenerator (import the folder) -> open the generated
-#    Magic-Sand.sln -> x64 Release -> Build
-```
-> The CI workflow (`.github/workflows/build.yml`) is the reference for the exact
-> addon pins and build flags. It builds and releases on **Windows** (MSVC, via
-> projectGenerator). Windows is the only supported platform.
-
-Press **`w`** to toggle water simulation. Works without a Kinect (test terrain fallback).
+</details>
 
 ## Project Structure
+
+<details>
+<summary><strong>Show the folder layout</strong></summary>
 
 ```
 DuneBox/
@@ -167,6 +185,8 @@ DuneBox/
 └── docs/
     └── RENDER_PIPELINE_ANALYSIS.md
 ```
+
+</details>
 
 ## Water Simulation
 
@@ -186,6 +206,9 @@ The water simulation uses GLSL shaders extracted from [SARndbox](https://github.
 
 ## Keyboard Controls
 
+<details>
+<summary><strong>Show all keys</strong></summary>
+
 | Key | Action |
 |---|---|
 | `w` | Toggle water simulation on/off |
@@ -202,6 +225,8 @@ The water simulation uses GLSL shaders extracted from [SARndbox](https://github.
 | `d` | Save filtered depth image to disk |
 | `T` | Run real-time test (debug) |
 | `W` | Run debug test |
+
+</details>
 
 ## Documentation
 
