@@ -8,6 +8,7 @@
   <p>
     <a href="https://github.com/Manaiakalani/DuneBox/blob/main/COPYING"><img src="https://img.shields.io/github/license/Manaiakalani/DuneBox" alt="License: GPL-2.0" /></a>
     <a href="https://github.com/Manaiakalani/DuneBox/releases/latest"><img src="https://img.shields.io/github/v/release/Manaiakalani/DuneBox" alt="Latest release" /></a>
+    <a href="https://github.com/Manaiakalani/DuneBox/actions/workflows/build.yml"><img src="https://github.com/Manaiakalani/DuneBox/actions/workflows/build.yml/badge.svg" alt="Build and Release workflow" /></a>
   </p>
   <p>
     <a href="https://manaiakalani.github.io/DuneBox-docs/">Live docs</a> &middot;
@@ -111,6 +112,7 @@ A typical physical setup: box, Kinect, and projector. These stills are from the 
 - **GPU water simulation**: shallow-water equations (Saint-Venant) solved via RK2 integration on GPU
 - **Rain gesture**: wave your hand above the sand to make it rain; water flows downhill realistically
 - **Interactive games**: fish, sharks, island shaping, and more
+- **Themes, lava & day/night**: Topo, Ocean, Volcanic, Ice Age, and Alien palettes, lava flows and volcano eruptions, and a day/night cycle
 - **Auto-calibration**: chessboard-based projector-Kinect alignment
 - **No-Kinect mode**: procedural terrain for development/testing without hardware
 
@@ -228,6 +230,14 @@ The water simulation uses GLSL shaders extracted from [SARndbox](https://github.
 
 </details>
 
+## Tech stack
+
+- **Language / framework**: C++ with [openFrameworks](https://openframeworks.cc/) 0.12.0 on Windows (MSVC)
+- **Rendering**: GLSL shaders (a GL 4.3 compute path with a GLSL 150 fragment fallback) and `ofFbo` multi-pass water simulation
+- **Depth sensing**: Kinect v2 through the Kinect for Windows SDK 2.0, Kinect v1 through `ofxKinect`, or sandcam's depth relay
+- **Addons**: `ofxCv`, `ofxParagraph`, `ofxModal`, and a patched `ofxDatGui`
+- **CI**: GitHub Actions builds and packages `DuneBox-windows-x64` and validates the GLSL shaders with `glslang`
+
 ## Documentation
 
 | Link | What you get |
@@ -251,6 +261,10 @@ DuneBox is maintained by **Max** ([Manaiakalani](https://github.com/Manaiakalani
 - **[sARndbox erosion mod](https://github.com/danigeos/sARndbox)** by danigeos: erosion and sedimentation simulation
 - **[ARSandbox-Adds](https://github.com/RiverWeyTrust/ARSandbox-Adds)** by River Wey Trust: weather effects (lava, snow)
 - [r/arsandbox](https://reddit.com/r/arsandbox): community subreddit
+
+## Contributing
+
+Issues and pull requests are welcome. Read [AGENTS.md](AGENTS.md) for the build setup and platform pitfalls, and treat `.github/workflows/build.yml` as the reference for addon pins and build flags. Windows is the only supported build target, and shader changes should pass the CI `glslang` check.
 
 ## License
 
